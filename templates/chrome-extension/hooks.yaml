@@ -1,0 +1,9 @@
+notes:
+  - text: "{{extensionName}} extension scaffold is ready!"
+  - text: "  npm run dev     — watch mode (outputs to dist/)"
+  - text: "  npm run build   — production build"
+  - text: ""
+  - text: "  Load in Chrome:"
+  - text: "    1. Open chrome://extensions"
+  - text: "    2. Enable Developer Mode"
+  - text: "    3. Click 'Load unpacked' → select dist/"

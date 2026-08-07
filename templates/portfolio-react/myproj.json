@@ -1,7 +1,12 @@
 {
   "id": "portfolio-react",
   "displayName": "Portfolio Website (React + TS)",
+  "description": "Personal portfolio with projects, skills, and contact sections",
   "version": "1.0.0",
+  "hint": "Customize your content in src/data/portfolio.ts",
+  "defaultConditionals": {
+    "tailwind": true
+  },
   "vars": [
     {
       "name": "projectName",
@@ -61,6 +66,12 @@
       "prompt": "Include Google Analytics?",
       "choices": ["yes", "no"],
       "default": "no"
+    },
+    {
+      "name": "googleAnalyticsId",
+      "prompt": "Google Analytics Measurement ID (e.g. G-XXXXXXXXXX)",
+      "default": "G-XXXXXXXXXX",
+      "when": "analytics == yes"
     },
     {
       "name": "deploy",

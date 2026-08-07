@@ -51,7 +51,7 @@ export function hasVariables(text: string): boolean {
  */
 export function getPatternErrorMessage(value: string, pattern: string, fieldName: string = "value"): string {
   switch (pattern) {
-    case "^[a-z0-9-]+$":
+    case "^[a-z0-9-]+$": {
       const suggestedName = sanitizeProjectName(value);
       return `Project name "${value}" is invalid. Please use only:
   • Lowercase letters (a-z)
@@ -61,6 +61,7 @@ export function getPatternErrorMessage(value: string, pattern: string, fieldName
 💡 Suggestion: Try "${suggestedName}" instead
   
 Other examples: "my-portfolio", "awesome-app-2024", "portfolio123"`;
+    }
 
     case "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$":
       return `Email "${value}" is not valid. Please enter a valid email address like: user@example.com`;

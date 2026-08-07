@@ -1,0 +1,39 @@
+{
+  "name": "{{projectName}}",
+  "version": "0.1.0",
+  "description": "{{description}}",
+  "author": "{{authorName}} <{{authorEmail}}>",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --experimental-strip-types src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "zod": "^3.23.0",
+    "cors": "^2.8.5",
+    "helmet": "^8.0.0",
+    "dotenv": "^16.4.0"{{#if (eq database "postgres")}},
+    "pg": "^8.13.0"{{/if}}{{#if (eq database "sqlite")}},
+    "better-sqlite3": "^11.3.0"{{/if}}{{#if (eq database "mongodb")}},
+    "mongodb": "^6.9.0"{{/if}}
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.0",
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0",
+    "supertest": "^7.0.0",
+    "@types/supertest": "^6.0.0",
+    "eslint": "^9.9.0"{{#if (eq database "postgres")}},
+    "@types/pg": "^8.11.0"{{/if}}{{#if (eq database "sqlite")}},
+    "@types/better-sqlite3": "^7.6.0"{{/if}}
+  }
+}

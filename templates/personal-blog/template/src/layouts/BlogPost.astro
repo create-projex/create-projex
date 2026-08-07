@@ -178,13 +178,15 @@ const articleJsonLd = {
       </div>
 
       <!-- #if comments -->
-      <!-- Comments Section -->
+      <!-- Comments powered by Giscus (https://giscus.app) -->
+      <!-- Requires GitHub Discussions enabled on your repo -->
       <div class="mb-8">
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Comments</h3>
         <script src="https://giscus.app/client.js"
-          data-repo="your-username/your-repo"
-          data-repo-id="your-repo-id"
+          data-repo="{{giscusRepo}}"
+          data-repo-id="{{giscusRepoId}}"
           data-category="General"
-          data-category-id="your-category-id"
+          data-category-id="{{giscusCategoryId}}"
           data-mapping="pathname"
           data-strict="0"
           data-reactions-enabled="1"

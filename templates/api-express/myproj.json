@@ -1,0 +1,61 @@
+{
+  "id": "api-express",
+  "displayName": "Express REST API (TypeScript)",
+  "description": "Production-ready REST API with Express 5, Zod validation, and Vitest",
+  "version": "1.0.0",
+  "hint": "Start the server with `npm run dev`, and add your routes in src/routes/",
+  "vars": [
+    {
+      "name": "projectName",
+      "prompt": "Project name",
+      "default": "my-api",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    {
+      "name": "apiName",
+      "prompt": "API display name",
+      "default": "My API"
+    },
+    {
+      "name": "description",
+      "prompt": "API description",
+      "default": "A REST API built with Express and TypeScript"
+    },
+    {
+      "name": "authorName",
+      "prompt": "Author name",
+      "default": "Your Name"
+    },
+    {
+      "name": "authorEmail",
+      "prompt": "Author email",
+      "default": "you@example.com"
+    },
+    {
+      "name": "database",
+      "type": "choice",
+      "prompt": "Database (optional)",
+      "choices": ["none", "postgres", "sqlite", "mongodb"],
+      "default": "none"
+    },
+    {
+      "name": "deploy",
+      "type": "choice",
+      "prompt": "Deployment target",
+      "choices": ["none", "railway", "fly", "render"],
+      "default": "none"
+    }
+  ],
+  "postCreate": {
+    "safe": [
+      "npm ci || npm install",
+      "git init",
+      "git add .",
+      "git commit -m \"feat: initial API setup — {{apiName}}\""
+    ],
+    "packageManager": "npm"
+  },
+  "requires": {
+    "node": ">=22.6.0"
+  }
+}

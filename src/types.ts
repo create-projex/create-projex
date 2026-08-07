@@ -12,10 +12,13 @@ export interface TemplateManifest {
   id: string;
   displayName: string;
   version: string;
+  description?: string;
+  hint?: string;
   vars: TemplateVariable[];
+  defaultConditionals?: Record<string, boolean>;
   postCreate?: {
     safe?: string[];
-    packageManager?: "npm" | "yarn" | "pnpm";
+    packageManager?: "npm" | "yarn" | "pnpm" | "bun";
   };
   requires?: {
     node?: string;
@@ -43,12 +46,16 @@ export interface HooksConfig {
   deploy?: Hook[];
 }
 
+export type PackageManager = "npm" | "yarn" | "pnpm" | "bun";
+
 export interface InitOptions {
   template?: string;
   name?: string;
   dir?: string;
   yes?: boolean;
   nonInteractive?: boolean;
+  pm?: PackageManager;
+  dryRun?: boolean;
   router?: string;
   tailwind?: string;
   testing?: string;
@@ -66,6 +73,22 @@ export interface InitOptions {
   info?: string;
   debug?: boolean;
   openVscode?: boolean;
+  var?: string[];
+  // new template vars
+  appName?: string;
+  tagline?: string;
+  companyName?: string;
+  productName?: string;
+  contactEmail?: string;
+  apiName?: string;
+  description?: string;
+  extensionName?: string;
+  platform?: string;
+  database?: string;
+  auth?: string;
+  newsletter?: string;
+  comments?: string;
+  primaryColor?: string;
 }
 
 export interface VariableContext {
@@ -73,5 +96,14 @@ export interface VariableContext {
 }
 
 export interface ConditionalContext {
-  [key: string]: boolean;
+  [key: string]: boolean | string | undefined;
+}
+
+export interface UserConfig {
+  packageManager?: PackageManager;
+  github?: string;
+  linkedin?: string;
+  email?: string;
+  fullName?: string;
+  defaultEditor?: string;
 }

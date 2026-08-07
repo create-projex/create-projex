@@ -68,6 +68,7 @@ export default function Pricing() {
             {/* #if !animations */}
             <div
               key={plan.name}
+              data-index={index}
               className={`relative bg-white rounded-2xl shadow-lg p-8 ${
                 plan.popular ? 'ring-2 ring-primary-500 scale-105' : ''
               }`}

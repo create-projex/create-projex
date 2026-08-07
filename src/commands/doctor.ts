@@ -1,10 +1,24 @@
 import { execSync } from "child_process";
+import { createRequire } from "module";
+import nodeFs from "fs/promises";
+import os from "os";
+import path from "path";
 import semver from "semver";
 import * as log from "../core/log.js";
 import * as fs from "../core/fs.js";
-import { getTemplatesDir } from "../core/templates.js";
+import { getTemplatesDir, discoverTemplates } from "../core/templates.js";
 
-export async function doctorCommand() {
+export interface DoctorOptions {
+  buildCheck?: boolean;
+  template?: string;
+}
+
+export async function doctorCommand(options: DoctorOptions = {}) {
+  if (options.buildCheck) {
+    await runBuildCheck(options.template);
+    return;
+  }
+
   log.title("🔍 System Check");
   log.nl();
   
@@ -130,5 +144,64 @@ export async function doctorCommand() {
     process.exit(1);
   } else {
     log.success("✅ All checks passed! create-projex is ready to use.");
+  }
+}
+
+/**
+ * Scaffold each template (or one, via --template) into a throwaway temp
+ * directory with -y and run `npm install && npm run build` against the
+ * result. This is what would have caught every "template doesn't actually
+ * build" bug in this project's history — run it in CI on every push.
+ */
+async function runBuildCheck(templateId?: string) {
+  const require = createRequire(import.meta.url);
+  const cliEntry = require.resolve("../index.js");
+
+  const templates = await discoverTemplates();
+  const targets = templateId ? templates.filter(t => t.id === templateId) : templates;
+
+  if (targets.length === 0) {
+    log.error(templateId ? `Template not found: ${templateId}` : "No templates found");
+    process.exit(1);
+  }
+
+  log.title("🔨 Template Build Check");
+  log.nl();
+
+  const results: { id: string; ok: boolean }[] = [];
+
+  for (const template of targets) {
+    const tmpRoot = await nodeFs.mkdtemp(path.join(os.tmpdir(), "create-projex-doctor-"));
+    const projectDir = path.join(tmpRoot, template.id);
+    log.info(`Checking ${template.id}...`);
+
+    try {
+      execSync(
+        `node "${cliEntry}" -t ${template.id} -n ${template.id} -d "${projectDir}" -y --non-interactive`,
+        { stdio: "pipe" }
+      );
+      execSync("npm install", { cwd: projectDir, stdio: "pipe" });
+      execSync("npm run build", { cwd: projectDir, stdio: "pipe" });
+      results.push({ id: template.id, ok: true });
+      log.success(`  ✓ ${template.id} builds cleanly`);
+    } catch (error) {
+      results.push({ id: template.id, ok: false });
+      log.error(`  ✗ ${template.id} failed`);
+      const output = error instanceof Error && "stdout" in error
+        ? String((error as { stdout?: Buffer }).stdout ?? "") + String((error as { stderr?: Buffer }).stderr ?? "")
+        : String(error);
+      log.step(output.split("\n").slice(-15).join("\n"));
+    } finally {
+      await nodeFs.rm(tmpRoot, { recursive: true, force: true });
+    }
+  }
+
+  log.nl();
+  const failed = results.filter(r => !r.ok);
+  if (failed.length > 0) {
+    log.error(`${failed.length}/${results.length} template(s) failed to build: ${failed.map(f => f.id).join(", ")}`);
+    process.exit(1);
+  } else {
+    log.success(`✅ All ${results.length} template(s) build cleanly.`);
   }
 }

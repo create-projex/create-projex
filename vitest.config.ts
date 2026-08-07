@@ -4,5 +4,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
+    include: ["src/**/*.test.ts"],
+    exclude: ["templates/**", "node_modules/**"],
+    passWithNoTests: true,
   },
 });

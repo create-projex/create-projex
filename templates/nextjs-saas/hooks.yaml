@@ -1,0 +1,12 @@
+notes:
+  - text: "Next steps for {{appName}}:"
+  - text: "  1. cp .env.example .env"
+  - text: "  2. Fill in your DATABASE_URL and AUTH_SECRET in .env"
+  - text: "  3. npx prisma db push"
+  - text: "  4. npm run dev"
+
+deploy:
+  - when: "{{deploy}} == vercel"
+    text: "Deploy to Vercel: vercel --prod"
+  - when: "{{deploy}} == netlify"
+    text: "Deploy to Netlify: netlify deploy --prod"

@@ -1,0 +1,49 @@
+{
+  "id": "chrome-extension",
+  "displayName": "Chrome Extension (MV3 + React)",
+  "description": "Manifest V3 Chrome extension with React popup, options page, and background service worker",
+  "version": "1.0.0",
+  "hint": "Load the extension in Chrome via chrome://extensions → Load unpacked → select the dist/ folder",
+  "vars": [
+    {
+      "name": "projectName",
+      "prompt": "Project name (npm package name)",
+      "default": "my-chrome-extension",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    {
+      "name": "extensionName",
+      "prompt": "Extension display name",
+      "default": "My Extension"
+    },
+    {
+      "name": "description",
+      "prompt": "Extension description",
+      "default": "A Chrome extension built with React and TypeScript"
+    },
+    {
+      "name": "authorName",
+      "prompt": "Author name",
+      "default": "Your Name"
+    },
+    {
+      "name": "permissions",
+      "type": "choice",
+      "prompt": "Chrome permissions needed",
+      "choices": ["activeTab", "storage", "tabs", "all"],
+      "default": "activeTab"
+    }
+  ],
+  "postCreate": {
+    "safe": [
+      "npm ci || npm install",
+      "git init",
+      "git add .",
+      "git commit -m \"feat: initial Chrome extension setup — {{extensionName}}\""
+    ],
+    "packageManager": "npm"
+  },
+  "requires": {
+    "node": ">=18.17.0"
+  }
+}
