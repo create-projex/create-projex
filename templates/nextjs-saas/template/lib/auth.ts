@@ -1,8 +1,14 @@
 import NextAuth from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
+// #if auth == github
 import GitHub from "next-auth/providers/github";
+// #endif
+// #if auth == google
 import Google from "next-auth/providers/google";
+// #endif
+// #if auth == email
 import Nodemailer from "next-auth/providers/nodemailer";
+// #endif
 import { prisma } from "./prisma";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({

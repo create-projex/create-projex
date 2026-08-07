@@ -10,7 +10,7 @@ import Footer from "../components/Footer";
 export default function BlogPage() {
   const { blog } = portfolioData;
 
-  const BlogCard = ({ post, index }: { post: typeof blog[0]; index: number }) => {
+  const BlogCard = ({ post }: { post: typeof blog[0] }) => {
     const CardContent = () => (
       <Link
         to={`/blog/${post.id}`}
@@ -91,8 +91,8 @@ export default function BlogPage() {
               
               {blog && blog.length > 0 ? (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                  {blog.map((post, index) => (
-                    <BlogCard key={post.id} post={post} index={index} />
+                  {blog.map((post) => (
+                    <BlogCard key={post.id} post={post} />
                   ))}
                 </div>
               ) : (
@@ -121,8 +121,8 @@ export default function BlogPage() {
               
               {blog && blog.length > 0 ? (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                  {blog.map((post, index) => (
-                    <BlogCard key={post.id} post={post} index={index} />
+                  {blog.map((post) => (
+                    <BlogCard key={post.id} post={post} />
                   ))}
                 </div>
               ) : (

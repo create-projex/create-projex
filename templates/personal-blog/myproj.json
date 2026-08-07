@@ -3,7 +3,7 @@
   "displayName": "Personal Blog (Astro + MDX)",
   "description": "Fast static blog with MDX support, RSS feed, and SEO optimisation",
   "version": "1.0.0",
-  "hint": "Add your first post in src/content/posts/ and update your bio in src/data/author.ts",
+  "hint": "Add your first post in src/content/blog/ and update your bio in src/config.ts",
   "defaultConditionals": {
     "tailwind": true
   },
@@ -97,6 +97,12 @@
       "name": "giscusRepo",
       "prompt": "Giscus GitHub repo (format: username/repo-name)",
       "default": "username/my-blog",
+      "when": "comments == giscus"
+    },
+    {
+      "name": "giscusRepoId",
+      "prompt": "Giscus repo ID (get it from giscus.app after enabling Discussions on your repo)",
+      "default": "R_kgDOXXXXXX",
       "when": "comments == giscus"
     },
     {
