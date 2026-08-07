@@ -4,6 +4,9 @@ import Features from './components/Features';
 import Pricing from './components/Pricing';
 import Testimonials from './components/Testimonials';
 import CTA from './components/CTA';
+// #if newsletter
+import Newsletter from './components/Newsletter';
+// #endif
 import Footer from './components/Footer';
 
 function App() {
@@ -15,6 +18,9 @@ function App() {
         <Features />
         <Pricing />
         <Testimonials />
+        {/* #if newsletter */}
+        <Newsletter />
+        {/* #endif */}
         <CTA />
       </main>
       <Footer />

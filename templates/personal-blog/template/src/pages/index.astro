@@ -87,6 +87,15 @@ const recentPosts = sortedPosts.slice(0, 6);
 
   <!-- Newsletter Signup -->
   <!-- #if newsletter -->
+  <!--
+    TODO: Wire up this form to your email provider.
+    Options:
+      - Mailchimp: replace the form action with your Mailchimp embed URL
+      - ConvertKit: use their API or embed code
+      - Resend: POST to an API route at /api/subscribe
+      - Buttondown, Beehiiv, etc.: check their embed docs
+    Until connected, form submissions will not be stored.
+  -->
   <section class="py-16 bg-primary-600 dark:bg-primary-700">
     <div class="container mx-auto px-4 text-center">
       <h2 class="text-3xl font-bold text-white mb-4">
@@ -96,13 +105,13 @@ const recentPosts = sortedPosts.slice(0, 6);
         Get the latest posts delivered right to your inbox. No spam, just great content.
       </p>
       <form class="max-w-md mx-auto flex gap-4">
-        <input 
-          type="email" 
+        <input
+          type="email"
           placeholder="Enter your email"
           class="flex-1 px-4 py-3 rounded-lg border-0 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-600"
           required
         />
-        <button 
+        <button
           type="submit"
           class="px-6 py-3 bg-white text-primary-600 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
         >

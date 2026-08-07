@@ -39,10 +39,6 @@ export default function Navbar() {
   }, []);
 
   const handleNavClick = (href: string) => {
-    // #if blog
-    if (isRoute) return; // Let React Router handle route navigation
-    // #endif
-    
     setIsMobileMenuOpen(false);
     
     // #if blog

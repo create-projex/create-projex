@@ -1,7 +1,12 @@
 {
   "id": "personal-blog",
   "displayName": "Personal Blog (Astro + MDX)",
+  "description": "Fast static blog with MDX support, RSS feed, and SEO optimisation",
   "version": "1.0.0",
+  "hint": "Add your first post in src/content/posts/ and update your bio in src/data/author.ts",
+  "defaultConditionals": {
+    "tailwind": true
+  },
   "vars": [
     {
       "name": "projectName",
@@ -84,9 +89,21 @@
     {
       "name": "comments",
       "type": "choice",
-      "prompt": "Include comments system?",
-      "choices": ["none", "giscus", "disqus"],
+      "prompt": "Include comments system? (Giscus uses GitHub Discussions — free for public repos)",
+      "choices": ["none", "giscus"],
       "default": "none"
+    },
+    {
+      "name": "giscusRepo",
+      "prompt": "Giscus GitHub repo (format: username/repo-name)",
+      "default": "username/my-blog",
+      "when": "comments == giscus"
+    },
+    {
+      "name": "giscusCategoryId",
+      "prompt": "Giscus category ID (get it from giscus.app after enabling Discussions on your repo)",
+      "default": "DIC_kwDOXXXXXX",
+      "when": "comments == giscus"
     },
     {
       "name": "deploy",

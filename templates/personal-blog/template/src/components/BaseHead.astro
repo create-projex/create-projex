@@ -54,11 +54,11 @@ const siteImage = image ? new URL(image, Astro.site) : new URL('/og-image.jpg', 
   <>
     <!-- Google Analytics -->
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.googleAnalyticsId}`}></script>
-    <script>
+    <script define:vars={{ gaId: SITE.googleAnalyticsId }}>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', SITE.googleAnalyticsId);
+      gtag('config', gaId);
     </script>
   </>
 )}

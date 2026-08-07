@@ -1,0 +1,66 @@
+{
+  "id": "nextjs-saas",
+  "displayName": "Next.js SaaS Starter",
+  "description": "Full-stack SaaS starter with Next.js 15, Tailwind, Shadcn UI, Prisma, and Auth.js",
+  "version": "1.0.0",
+  "hint": "Copy .env.example to .env and fill in your database and auth provider secrets",
+  "defaultConditionals": {
+    "tailwind": true
+  },
+  "vars": [
+    {
+      "name": "projectName",
+      "prompt": "Project name",
+      "default": "my-saas-app",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    {
+      "name": "appName",
+      "prompt": "Application display name",
+      "default": "My SaaS App"
+    },
+    {
+      "name": "tagline",
+      "prompt": "App tagline / description",
+      "default": "The modern solution for your business"
+    },
+    {
+      "name": "authorEmail",
+      "prompt": "Your email address",
+      "default": "you@example.com"
+    },
+    {
+      "name": "database",
+      "type": "choice",
+      "prompt": "Database",
+      "choices": ["sqlite", "postgres"],
+      "default": "sqlite"
+    },
+    {
+      "name": "auth",
+      "type": "choice",
+      "prompt": "Auth provider",
+      "choices": ["github", "google", "email"],
+      "default": "github"
+    },
+    {
+      "name": "deploy",
+      "type": "choice",
+      "prompt": "Deployment target",
+      "choices": ["vercel", "netlify", "none"],
+      "default": "vercel"
+    }
+  ],
+  "postCreate": {
+    "safe": [
+      "npm ci || npm install",
+      "git init",
+      "git add .",
+      "git commit -m \"feat: initial SaaS setup — {{appName}}\""
+    ],
+    "packageManager": "npm"
+  },
+  "requires": {
+    "node": ">=18.17.0"
+  }
+}

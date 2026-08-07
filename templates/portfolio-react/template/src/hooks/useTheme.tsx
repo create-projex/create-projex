@@ -1,5 +1,5 @@
 // #if darkMode
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -15,7 +15,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('theme') as Theme;
       if (stored) return stored;
-      
+
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     return 'light';
@@ -49,12 +49,14 @@ export function useTheme() {
 // #endif
 
 // #if !darkMode
+import type { ReactNode } from 'react';
+
 // Theme functionality disabled
 export function useTheme() {
   return { theme: 'light', toggleTheme: () => {} };
 }
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
+export function ThemeProvider({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 // #endif

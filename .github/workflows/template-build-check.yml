@@ -1,0 +1,33 @@
+name: Template build check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  template-build-check:
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      # Scaffolds every template with -y into a temp dir and runs
+      # `npm install && npm run build` against each — catches the whole
+      # "template doesn't actually build" bug class before it ships.
+      - run: node dist/index.js doctor --build-check

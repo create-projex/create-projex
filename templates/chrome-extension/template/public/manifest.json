@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "{{extensionName}}",
+  "version": "0.1.0",
+  "description": "{{description}}",
+  "permissions": [{{#if (eq permissions "activeTab")}}"activeTab"{{/if}}{{#if (eq permissions "storage")}}"storage"{{/if}}{{#if (eq permissions "tabs")}}"tabs"{{/if}}{{#if (eq permissions "all")}}"activeTab", "storage", "tabs"{{/if}}],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "{{extensionName}}"
+  },
+  "options_page": "src/options/index.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,31 @@
+notes:
+  - text: "{{apiName}} is ready!"
+  - text: "  npm run dev      — start dev server with hot reload"
+  - text: "  npm test         — run tests"
+  - text: "  npm run build    — compile to dist/"
+  - text: ""
+  - text: "  Add routes in src/routes/"
+  - text: "  Add Zod schemas in src/schemas/"
+
+deploy:
+  - when: "{{deploy}} == railway"
+    text: |
+      🚀 Deploy to Railway:
+        npm install -g @railway/cli
+        railway login
+        railway init
+        railway up
+
+  - when: "{{deploy}} == fly"
+    text: |
+      🚀 Deploy to Fly.io:
+        curl -L https://fly.io/install.sh | sh
+        fly launch
+        fly deploy
+
+  - when: "{{deploy}} == render"
+    text: |
+      🚀 Deploy to Render:
+        1. Push your code to GitHub
+        2. Go to render.com and create a new Web Service
+        3. Connect your repo — build: npm run build, start: npm start

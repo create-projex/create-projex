@@ -1,7 +1,12 @@
 {
   "id": "landing-page",
   "displayName": "Landing Page (React + TS)",
+  "description": "Marketing landing page with hero, features, pricing, and CTA sections",
   "version": "1.0.0",
+  "hint": "Customize your content in src/data/content.ts",
+  "defaultConditionals": {
+    "tailwind": true
+  },
   "vars": [
     {
       "name": "projectName",
@@ -58,11 +63,23 @@
       "default": "no"
     },
     {
+      "name": "googleAnalyticsId",
+      "prompt": "Google Analytics Measurement ID (e.g. G-XXXXXXXXXX)",
+      "default": "G-XXXXXXXXXX",
+      "when": "analytics == yes"
+    },
+    {
       "name": "deploy",
       "type": "choice",
       "prompt": "Deployment target",
       "choices": ["none", "vercel", "netlify", "github-pages", "cloudflare"],
       "default": "vercel"
+    },
+    {
+      "name": "github",
+      "prompt": "GitHub username (for GitHub Pages deploy instructions)",
+      "default": "yourusername",
+      "when": "deploy == github-pages"
     }
   ],
   "postCreate": {

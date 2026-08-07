@@ -1,0 +1,54 @@
+{
+  "id": "electron-app",
+  "displayName": "Electron Desktop App (React + TS)",
+  "description": "Cross-platform desktop app with Electron 32, React 18, TypeScript, and electron-vite",
+  "version": "1.0.0",
+  "hint": "Run `npm run dev` to start the app in development mode",
+  "vars": [
+    {
+      "name": "projectName",
+      "prompt": "Project name (npm package name)",
+      "default": "my-electron-app",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    {
+      "name": "appName",
+      "prompt": "Application display name",
+      "default": "My App"
+    },
+    {
+      "name": "description",
+      "prompt": "App description",
+      "default": "A desktop app built with Electron and React"
+    },
+    {
+      "name": "authorName",
+      "prompt": "Author name",
+      "default": "Your Name"
+    },
+    {
+      "name": "authorEmail",
+      "prompt": "Author email",
+      "default": "you@example.com"
+    },
+    {
+      "name": "platform",
+      "type": "choice",
+      "prompt": "Target platform(s)",
+      "choices": ["all", "mac", "windows", "linux"],
+      "default": "all"
+    }
+  ],
+  "postCreate": {
+    "safe": [
+      "npm ci || npm install",
+      "git init",
+      "git add .",
+      "git commit -m \"feat: initial Electron app setup — {{appName}}\""
+    ],
+    "packageManager": "npm"
+  },
+  "requires": {
+    "node": ">=18.17.0"
+  }
+}

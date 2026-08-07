@@ -1,0 +1,5 @@
+notes:
+  - text: "{{appName}} desktop app scaffold is ready!"
+  - text: "  npm run dev       — start in development mode"
+  - text: "  npm run build     — build for production"
+  - text: "  npm run dist      — package into installer"

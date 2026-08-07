@@ -1,9 +1,3 @@
-install:
-  - run: "npm ci || npm install"
-
-git:
-  - run: "git init && git add . && git commit -m 'feat: initial portfolio for {{fullName}}'"
-
 notes:
   - text: "🚀 Portfolio created for {{fullName}}!"
   - text: "Run: npm run dev  •  Open: http://localhost:5173"
